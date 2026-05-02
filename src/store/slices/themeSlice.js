@@ -1,0 +1,29 @@
+import { createSlice } from '@reduxjs/toolkit';
+
+const storedTheme = typeof window !== 'undefined' ? localStorage.getItem('theme') : null;
+
+const themeSlice = createSlice({
+  name: 'theme',
+  initialState: {
+    mode: storedTheme === 'light' ? 'light' : 'dark',
+  },
+  reducers: {
+    setTheme(state, action) {
+      state.mode = action.payload === 'light' ? 'light' : 'dark';
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('theme', state.mode);
+        document.documentElement.classList.toggle('dark', state.mode === 'dark');
+      }
+    },
+    toggleTheme(state) {
+      state.mode = state.mode === 'dark' ? 'light' : 'dark';
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('theme', state.mode);
+        document.documentElement.classList.toggle('dark', state.mode === 'dark');
+      }
+    },
+  },
+});
+
+export const { setTheme, toggleTheme } = themeSlice.actions;
+export default themeSlice.reducer;

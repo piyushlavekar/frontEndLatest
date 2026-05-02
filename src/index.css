@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply antialiased font-sans text-ink-800 bg-ink-50;
+    background-image: radial-gradient(1200px 600px at 80% -10%, rgba(59, 99, 255, 0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(124, 92, 255, 0.08), transparent 60%);
+  }
+
+  .dark body {
+    @apply text-ink-100 bg-ink-950;
+    background-image: radial-gradient(1200px 600px at 80% -10%, rgba(59, 99, 255, 0.2), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(124, 92, 255, 0.18), transparent 60%);
+  }
+
+  ::selection {
+    @apply bg-brand-500/40 text-white;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border bg-white/70 border-ink-200 backdrop-blur-xl shadow-card;
+  }
+  .dark .surface {
+    @apply bg-ink-900/60 border-white/5;
+  }
+
+  .surface-glass {
+    @apply rounded-2xl border border-ink-200/60 bg-white/60 backdrop-blur-xl;
+  }
+  .dark .surface-glass {
+    @apply border-white/10 bg-white/5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-glow hover:brightness-110 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn bg-white/50 text-ink-800 hover:bg-white/80 border border-ink-200;
+  }
+  .dark .btn-ghost {
+    @apply bg-white/5 text-ink-100 hover:bg-white/10 border-white/10;
+  }
+  .btn-outline {
+    @apply btn border border-ink-200 hover:bg-ink-100/40 text-ink-800;
+  }
+  .dark .btn-outline {
+    @apply border-white/10 hover:bg-white/5 text-ink-100;
+  }
+
+  .input {
+    @apply w-full rounded-xl border bg-white/70 border-ink-200 px-3.5 py-2.5 text-sm outline-none transition placeholder:text-ink-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15;
+  }
+  .dark .input {
+    @apply bg-white/5 border-white/10 text-ink-100 placeholder:text-ink-400 focus:ring-brand-400/20;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white/60 px-2.5 py-1 text-xs font-medium text-ink-600;
+  }
+  .dark .chip {
+    @apply border-white/10 bg-white/5 text-ink-200;
+  }
+
+  .badge-easy {
+    @apply chip !border-emerald-400/30 !bg-emerald-400/10 !text-emerald-600;
+  }
+  .dark .badge-easy {
+    @apply !text-emerald-300;
+  }
+  .badge-medium {
+    @apply chip !border-amber-400/30 !bg-amber-400/10 !text-amber-700;
+  }
+  .dark .badge-medium {
+    @apply !text-amber-300;
+  }
+  .badge-hard {
+    @apply chip !border-rose-400/30 !bg-rose-400/10 !text-rose-600;
+  }
+  .dark .badge-hard {
+    @apply !text-rose-300;
+  }
+
+  .heading {
+    @apply font-display tracking-tight;
+  }
+
+  .grid-bg {
+    background-size: 48px 48px;
+    @apply bg-grid-light;
+  }
+  .dark .grid-bg {
+    @apply bg-grid-dark;
+  }
+
+  .tilt-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-ink-300/60 rounded-full;
+  }
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-white/10;
+  }
+}
